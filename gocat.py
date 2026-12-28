@@ -1,6 +1,22 @@
 import aiohttp
 import asyncio
 import argparse
+async def main(args : argparse.Namespace):
+    with open(args.wordlist, 'r', encoding='utf-8', errors='ignore') as f:
+        worldlist = [line.strip() for line in f.readlines()]
+
+    print(f"[*] Starting scan on {args.url} with {args.threads} threads")
+    sem = asyncio.Semaphore(args.threads)
+    timeout = aiohttp.ClientTimeout(total=10)
+
+    async with aiohttp.ClientSession(timeout=timeout) as session:
+        tasks = [
+            fetch(session, sem, args.url, word + ext)
+            for word in worldlist 
+            for ext in ['', *args.extensions]
+        ]
+        await asyncio.gather(*tasks)
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("-u", "--url", required=True, help="Target base URL")
