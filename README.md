@@ -5,7 +5,7 @@ A lightweight, fast asynchronous directory and file brute-forcer built with Pyth
 ## Installation
 
 ```bash
-git clone https://github.com
+git clone https://github.com/Nikola-Prljic/gocat
 cd YOUR_REPO_NAME
 pip install -r requirements.txt
 ```
@@ -13,7 +13,7 @@ pip install -r requirements.txt
 ## Usage
 
 ```bash
-python scanner.py -u http://example.com -w wordlist.txt -t 20 -x php html txt
+python gocat.py -u http://example.com -w wordlist.txt -t 20 -x php html txt
 ```
 
 ### Options
