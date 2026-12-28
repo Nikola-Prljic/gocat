@@ -14,7 +14,7 @@ async def fetch (session: aiohttp.ClientSession, sem: asyncio.Semaphore, url: st
 
 async def main(args : argparse.Namespace):
     with open(args.wordlist, 'r', encoding='utf-8', errors='ignore') as f:
-        worldlist = [line.strip() for line in f.readlines()]
+        worldlist = [line.strip() for line in f if line.strip()]
 
     print(f"[*] Starting scan on {args.url} with {args.threads} threads")
     sem = asyncio.Semaphore(args.threads)
