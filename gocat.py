@@ -1,6 +1,17 @@
 import aiohttp
 import asyncio
 import argparse
+
+async def fetch (session: aiohttp.ClientSession, sem: asyncio.Semaphore, url: str, path: str):
+    target = f"{url.rstrip('/')}/{path.lstrip('/')}"
+    async with sem:
+        try:
+            async with session.get(target) as response:
+                if response.status != 404:
+                    print(f"[{response.status}] {target}")
+        except (aiohttp.ClientError, asyncio.TimeoutError) as e:
+            print(f"[ERR] {target} -> {e}")
+
 async def main(args : argparse.Namespace):
     with open(args.wordlist, 'r', encoding='utf-8', errors='ignore') as f:
         worldlist = [line.strip() for line in f.readlines()]
